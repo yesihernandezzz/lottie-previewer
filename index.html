@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lottie Previewer</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            gap: 88px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            aspect-ratio: 1280 / 765;
+            background: #ffffff;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background image - to be added */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 1; /* Full opacity for background */
+            z-index: 0;
+        }
+
+        .lottie-container {
+            position: absolute;
+            top: 4px;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container-2 {
+            width: 100%;
+            max-width: 720px;
+            aspect-ratio: 720 / 600;
+            background: #F8F7F1;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lottie-container-2 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container-wrapper {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 1280px;
+        }
+
+        .container-wrapper-2 {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 720px;
+        }
+
+        .container-4 {
+            width: 100%;
+            max-width: 1280px;
+            aspect-ratio: 1280 / 820;
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lottie-container-4 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container-wrapper-4 {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 1280px;
+        }
+
+        .caption {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #666;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .download-link {
+            font-size: 14px;
+            color: #4299e1;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .download-link:hover {
+            color: #3182ce;
+            text-decoration: underline;
+        }
+
+        .replay-link {
+            font-size: 14px;
+            color: #4299e1;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.2s;
+            margin-left: auto;
+        }
+
+        .replay-link:hover {
+            color: #3182ce;
+            text-decoration: underline;
+        }
+
+
+
+    </style>
+</head>
+<body>
+    <div class="container-wrapper-4">
+        <div class="container-4" id="previewContainer4">
+            <div class="lottie-container-4" id="lottieContainer4"></div>
+        </div>
+        <div class="caption" id="caption4">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <span></span>
+                <a href="#" target="_blank" class="download-link" id="download4">(Download .json)</a>
+            </div>
+            <a href="#" class="replay-link" id="replay4">Replay</a>
+        </div>
+    </div>
+    <div class="container-wrapper-2">
+        <div class="container-2" id="previewContainer2">
+            <div class="lottie-container-2" id="lottieContainer2"></div>
+        </div>
+        <div class="caption" id="caption2">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <span>Homepage // Contracts - 1</span>
+                <a href="#" target="_blank" class="download-link" id="download2">(Download .json)</a>
+            </div>
+            <a href="#" class="replay-link" id="replay2">Replay</a>
+        </div>
+    </div>
+    <div class="container-wrapper-2">
+        <div class="container-2" id="previewContainer3">
+            <div class="lottie-container-2" id="lottieContainer3"></div>
+        </div>
+        <div class="caption" id="caption3">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <span>Homepage // Contracts - 2</span>
+                <a href="#" target="_blank" class="download-link" id="download3">(Download .json)</a>
+            </div>
+            <a href="#" class="replay-link" id="replay3">Replay</a>
+        </div>
+    </div>
+    <div class="container-wrapper">
+        <div class="container" id="previewContainer">
+            <div class="lottie-container" id="lottieContainer"></div>
+        </div>
+        <div class="caption" id="caption1">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <span>Contracts Product Page // AI Section</span>
+                <a href="#" target="_blank" class="download-link" id="download1">(Download.json)</a>
+            </div>
+            <a href="#" class="replay-link" id="replay1">Replay</a>
+        </div>
+    </div>
+    
+
+    <script>
+        let animation = null;
+        let animation2 = null;
+        let animation3 = null;
+        let animation4 = null;
+        const lottieContainer = document.getElementById('lottieContainer');
+        const lottieContainer2 = document.getElementById('lottieContainer2');
+        const lottieContainer3 = document.getElementById('lottieContainer3');
+        const lottieContainer4 = document.getElementById('lottieContainer4');
+        const downloadLink1 = document.getElementById('download1');
+        const downloadLink2 = document.getElementById('download2');
+        const downloadLink3 = document.getElementById('download3');
+        const downloadLink4 = document.getElementById('download4');
+        const replayLink1 = document.getElementById('replay1');
+        const replayLink2 = document.getElementById('replay2');
+        const replayLink3 = document.getElementById('replay3');
+        const replayLink4 = document.getElementById('replay4');
+
+        // Specify your Lottie JSON file paths here
+        const lottieFilePath = '_lotties/Contracts - AI.json';
+        const lottieFilePath2 = '_lotties/Home_Contracts-1.json';
+        const lottieFilePath3 = '_lotties/Home_Matrix-2.json';
+        const lottieFilePath4 = '_lotties/Contracts - Hero.json';
+
+        // Google Drive links - add your links here
+        const googleDriveLink1 = ''; // Add your Google Drive link for first animation
+        const googleDriveLink2 = ''; // Add your Google Drive link for second animation
+        const googleDriveLink3 = ''; // Add your Google Drive link for third animation
+        const googleDriveLink4 = ''; // Add your Google Drive link for fourth animation
+
+        // Load and play Lottie animation
+        function loadLottie(filePath, container, animationVar) {
+            if (!filePath || filePath.endsWith('/')) {
+                return; // Skip if no file path provided
+            }
+            
+            fetch(filePath)
+                .then(response => response.json())
+                .then(animationData => {
+                    // Clear previous animation
+                    if (animationVar) {
+                        animationVar.destroy();
+                    }
+                    
+                    // Create new animation
+                    const anim = lottie.loadAnimation({
+                        container: container,
+                        renderer: 'svg',
+                        loop: true,
+                        autoplay: true,
+                        animationData: animationData
+                    });
+                    
+                    return anim;
+                })
+                .catch(error => {
+                    console.error('Error loading Lottie file:', error);
+                    // Only alert for the first animation
+                    if (container === lottieContainer) {
+                        alert('Error loading Lottie file. Make sure the file path is correct.');
+                    }
+                });
+        }
+
+        // Load animations on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            fetch(lottieFilePath)
+                .then(response => response.json())
+                .then(animationData => {
+                    animation = lottie.loadAnimation({
+                        container: lottieContainer,
+                        renderer: 'svg',
+                        loop: false,
+                        autoplay: true,
+                        animationData: animationData
+                    });
+                })
+                .catch(error => {
+                    console.error('Error loading Lottie file:', error);
+                    alert('Error loading Lottie file. Make sure the file path is correct.');
+                });
+            
+            // Load second Lottie animation
+            fetch(lottieFilePath2)
+                .then(response => response.json())
+                .then(animationData => {
+                    animation2 = lottie.loadAnimation({
+                        container: lottieContainer2,
+                        renderer: 'svg',
+                        loop: false,
+                        autoplay: true,
+                        animationData: animationData
+                    });
+                })
+                .catch(error => {
+                    console.error('Error loading second Lottie file:', error);
+                });
+
+            // Load third Lottie animation
+            if (lottieFilePath3) {
+                fetch(lottieFilePath3)
+                    .then(response => response.json())
+                    .then(animationData => {
+                        animation3 = lottie.loadAnimation({
+                            container: lottieContainer3,
+                            renderer: 'svg',
+                            loop: false,
+                            autoplay: true,
+                            animationData: animationData
+                        });
+                    })
+                    .catch(error => {
+                        console.error('Error loading third Lottie file:', error);
+                    });
+            }
+
+            // Load fourth Lottie animation
+            if (lottieFilePath4) {
+                fetch(lottieFilePath4)
+                    .then(response => response.json())
+                    .then(animationData => {
+                        animation4 = lottie.loadAnimation({
+                            container: lottieContainer4,
+                            renderer: 'svg',
+                            loop: false,
+                            autoplay: true,
+                            animationData: animationData
+                        });
+                    })
+                    .catch(error => {
+                        console.error('Error loading fourth Lottie file:', error);
+                    });
+            }
+
+            // Set Google Drive links
+            if (googleDriveLink1) {
+                downloadLink1.href = googleDriveLink1;
+            }
+            if (googleDriveLink2) {
+                downloadLink2.href = googleDriveLink2;
+            }
+            if (googleDriveLink3) {
+                downloadLink3.href = googleDriveLink3;
+            }
+            if (googleDriveLink4) {
+                downloadLink4.href = googleDriveLink4;
+            }
+
+            // Add replay functionality
+            replayLink1.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (animation) {
+                    animation.goToAndPlay(0);
+                }
+            });
+
+            replayLink2.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (animation2) {
+                    animation2.goToAndPlay(0);
+                }
+            });
+
+            replayLink3.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (animation3) {
+                    animation3.goToAndPlay(0);
+                }
+            });
+
+            replayLink4.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (animation4) {
+                    animation4.goToAndPlay(0);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
